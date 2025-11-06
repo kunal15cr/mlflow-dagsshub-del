@@ -8,8 +8,16 @@ from sklearn.metrics import accuracy_score, confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+import dagshub
+
+dagshub.init(repo_owner='kunal15cr', repo_name='mlflow-dagsshub-del', mlflow=True)
+
+import mlflow
+with mlflow.start_run():
+  mlflow.log_param('parameter name', 'value')
+  mlflow.log_metric('metric name', 1)
 # Explicitly set local tracking directory
-mlflow.set_tracking_uri('http://localhost:5000')
+mlflow.set_tracking_uri('https://dagshub.com/kunal15cr/mlflow-dagsshub-del.mlflow')
 
 iris = load_iris()
 X = iris.data
